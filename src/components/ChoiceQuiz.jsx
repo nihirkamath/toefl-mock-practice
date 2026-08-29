@@ -68,6 +68,58 @@ export default function ChoiceQuiz({
     })
   }
 
+  const setTextAnswer = (q, text) => {
+    if (finished) return
+    setAnswers((prev) => ({ ...prev, [q.id]: text }))
+  }
+
+  const isQuestionCorrect = (q) => {
+    const ans = answers[q.id]
+    if (q.type === 'fill') {
+      return q.correct
+        .map((c) => c.toString().trim().toLowerCase())
+        .includes((ans || '').toString().trim().toLowerCase())
+    }
+    return (
+      Array.isArray(ans) && q.correct.length === ans.length && q.correct.every((c) => ans.includes(c))
+    )
+  }
+
+  const renderQuestionAnswer = (q) => {
+    if (q.type === 'fill') {
+      return (
+        <input
+          type="text"
+          className="fill-input"
+          value={answers[q.id] || ''}
+          onChange={(e) => setTextAnswer(q, e.target.value)}
+          placeholder="Type the missing word"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck="false"
+        />
+      )
+    }
+    const multi = q.type === 'multi'
+    return (
+      <div className="options">
+        {q.options.map((opt, i) => {
+          const selected = multi ? answers[q.id]?.includes(i) : answers[q.id] === i
+          return (
+            <div
+              className={'option' + (selected ? ' selected' : '')}
+              key={i}
+              onClick={() => selectOption(q, i)}
+            >
+              <span className="option-letter">{letters[i]}</span>
+              <span>{opt}</span>
+            </div>
+          )
+        })}
+      </div>
+    )
+  }
+
   const result = useMemo(() => {
     if (!finished) return null
     const scored = scoreChoiceSet(allQuestions, answers)
@@ -113,30 +165,50 @@ export default function ChoiceQuiz({
             {set.questions.map((q) => (
               <div className="q-block" key={q.id}>
                 <div className="q-ask">{q.question}</div>
-                <div className="options">
-                  {q.options.map((opt, i) => {
-                    const isCorrect = q.correct.includes(i)
-                    const isSelected =
-                      q.type === 'multi'
-                        ? answers[q.id]?.includes(i)
-                        : answers[q.id] === i
-                    let cls = 'option'
-                    if (isCorrect) cls += ' correct-answer'
-                    else if (isSelected) cls += ' wrong-answer'
-                    return (
-                      <div className={cls} key={i}>
-                        <span className="option-letter">{letters[i]}</span>
-                        <span>{opt}</span>
-                        {isCorrect && (
-                          <span style={{ marginLeft: 'auto' }}>✓</span>
-                        )}
-                        {isSelected && !isCorrect && (
-                          <span style={{ marginLeft: 'auto' }}>✗</span>
-                        )}
+                {q.type === 'fill' ? (
+                  <div>
+                    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 6 }}>
+                      <div style={{ flex: '1 1 200px' }}>
+                        <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem' }}>Your answer</div>
+                        <div style={{ fontWeight: 600, padding: '2px 0' }}>
+                          {answers[q.id] ? <strong>{answers[q.id]}</strong> : <em>— (blank)</em>}
+                        </div>
                       </div>
-                    )
-                  })}
-                </div>
+                      <div style={{ flex: '1 1 200px' }}>
+                        <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem' }}>Correct answer</div>
+                        <div style={{ fontWeight: 600, color: 'var(--success)', padding: '2px 0' }}>
+                          {q.correct.join(' / ')}
+                        </div>
+                      </div>
+                    </div>
+                    <span className={'badge ' + (isQuestionCorrect(q) ? 'good' : 'low')}>
+                      {isQuestionCorrect(q) ? '✓ Correct' : '✗ Incorrect'}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="options">
+                    {q.options.map((opt, i) => {
+                      const isOptCorrect = q.correct.includes(i)
+                      const isSelected =
+                        q.type === 'multi'
+                          ? answers[q.id]?.includes(i)
+                          : answers[q.id] === i
+                      let cls = 'option'
+                      if (isOptCorrect) cls += ' correct-answer'
+                      else if (isSelected) cls += ' wrong-answer'
+                      return (
+                        <div className={cls} key={i}>
+                          <span className="option-letter">{letters[i]}</span>
+                          <span>{opt}</span>
+                          {isOptCorrect && <span style={{ marginLeft: 'auto' }}>✓</span>}
+                          {isSelected && !isOptCorrect && (
+                            <span style={{ marginLeft: 'auto' }}>✗</span>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
                 {q.explanation && (
                   <p style={{ color: 'var(--text-dim)', fontSize: '0.9rem', marginTop: 8 }}>
                     <strong style={{ color: 'var(--primary)' }}>Explanation:</strong> {q.explanation}
@@ -207,25 +279,13 @@ export default function ChoiceQuiz({
                     Select all that apply
                   </span>
                 )}
+                {question.type === 'fill' && (
+                  <span className="badge mid" style={{ marginLeft: 8 }}>
+                    Complete the word
+                  </span>
+                )}
               </div>
-              <div className="options">
-                {question.options.map((opt, i) => {
-                  const selected =
-                    question.type === 'multi'
-                      ? answers[question.id]?.includes(i)
-                      : answers[question.id] === i
-                  return (
-                    <div
-                      className={'option' + (selected ? ' selected' : '')}
-                      key={i}
-                      onClick={() => selectOption(question, i)}
-                    >
-                      <span className="option-letter">{letters[i]}</span>
-                      <span>{opt}</span>
-                    </div>
-                  )
-                })}
-              </div>
+              {renderQuestionAnswer(question)}
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
@@ -251,21 +311,7 @@ export default function ChoiceQuiz({
             <div className="q-ask">
               Question {current + 1} of {allQuestions.length}: {question.question}
             </div>
-            <div className="options">
-              {question.options.map((opt, i) => {
-                const selected = answers[question.id] === i
-                return (
-                  <div
-                    className={'option' + (selected ? ' selected' : '')}
-                    key={i}
-                    onClick={() => selectOption(question, i)}
-                  >
-                    <span className="option-letter">{letters[i]}</span>
-                    <span>{opt}</span>
-                  </div>
-                )
-              })}
-            </div>
+            {renderQuestionAnswer(question)}
           </div>
         </div>
       )}

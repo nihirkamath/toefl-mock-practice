@@ -1,14 +1,24 @@
 // Shared scoring helpers for TOEFL mock practice.
 
-// Score a set of multiple-choice questions (reading or listening).
+// Score a set of questions (reading or listening).
+// Supports multiple-choice ('single', 'multi') and fill-in-the-blank ('fill').
+// For 'single'/'multi', `answers` stores selected option index(es) and q.correct
+// stores the correct option index(es). For 'fill', `answers` stores the typed
+// text and q.correct is an array of accepted spellings (compared case-insensitively).
 // Returns { correct, total, percent } for the given answers object.
 export function scoreChoiceSet(questions, answers) {
   let correct = 0
   const total = questions.length
   questions.forEach((q) => {
     const ans = answers[q.id]
-    const isCorrect =
-      Array.isArray(ans) && q.correct.length === ans.length && q.correct.every((c) => ans.includes(c))
+    let isCorrect = false
+    if (q.type === 'fill') {
+      const typed = (ans || '').toString().trim().toLowerCase()
+      isCorrect = q.correct.some((c) => c.toString().trim().toLowerCase() === typed)
+    } else {
+      isCorrect =
+        Array.isArray(ans) && q.correct.length === ans.length && q.correct.every((c) => ans.includes(c))
+    }
     if (isCorrect) correct += 1
   })
   const percent = total === 0 ? 0 : Math.round((correct / total) * 100)

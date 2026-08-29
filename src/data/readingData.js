@@ -246,6 +246,44 @@ The University Library Team`,
       },
     ],
   },
+  {
+    id: 'reading-5',
+    title: 'Complete the Words · Daily Life',
+    topic: 'Library Notice',
+    passage: `Dear Students,
+
+The library will be closed for its annual ___ ______ __ on the first Monday of next month so that staff can update the catalog and perform routine repairs. During this time, online access to journals and databases will not be affected, so you can continue to research from home.
+
+Please note that all items due on that day will have their due dates e___ended by two weeks, and no fines will be applied. If you have any questions about this change, please contact the front desk. We apo____ze for any inconvenience this may cause and thank you for your understanding.
+
+The University Library`,
+    questions: [
+      {
+        id: 'r5q1',
+        type: 'fill',
+        question:
+          'Complete the word with the missing letters: "annual ___ ______ __" (a period when the library closes for maintenance). The full word list starts with "mainte".',
+        correct: ['maintenance day', 'maintenance'],
+        explanation: 'The blank "___ ______ __" forms the phrase "maintenance day".',
+      },
+      {
+        id: 'r5q2',
+        type: 'fill',
+        question:
+          'Complete the word with the missing letters: "due dates e___ended by two weeks". The word starts with "ext".',
+        correct: ['extended'],
+        explanation: 'The missing letters form "extended".',
+      },
+      {
+        id: 'r5q3',
+        type: 'fill',
+        question:
+          'Complete the word with the missing letters: "We apo____ze for any inconvenience". The word starts with "apolog".',
+        correct: ['apologize', 'apologise'],
+        explanation: 'Both "apologize" and "apologise" are correct spellings.',
+      },
+    ],
+  },
 ]
 
 export const readingInstructions = `This section measures your ability to understand academic passages. Each passage is followed by a set of questions. Read the passage and answer the questions based on what is stated or implied. You can move between questions within a passage before submitting.`
