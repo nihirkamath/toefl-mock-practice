@@ -39,6 +39,24 @@ export const speakingTasks = [
     prompt:
       'Describe a skill you have learned that was difficult to master. Explain why it was challenging and what you did to learn it. Include details and examples.',
   },
+  {
+    id: 'speaking-5',
+    title: '2026 · Take an Interview',
+    type: 'interview',
+    prepTime: 0,
+    speakTime: 45,
+    prompt:
+      'Interview question: "Tell us about a time you had to work with someone you disagreed with. What happened, and how did you handle it?" Respond naturally, as if speaking to an interviewer. The 2026 Speaking section has no preparation time — just listen and respond.',
+  },
+  {
+    id: 'speaking-6',
+    title: '2026 · Listen & Repeat',
+    type: 'listen-repeat',
+    prepTime: 0,
+    speakTime: 12,
+    prompt:
+      'Listen & Repeat: "The results of the experiment were more complicated than the researchers originally expected." Repeat the sentence aloud as clearly as you can within the time allowed, matching the natural rhythm and pronunciation.',
+  },
 ]
 
 export const selfEvalCriteria = [

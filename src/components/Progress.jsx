@@ -129,7 +129,7 @@ export default function Progress() {
                     {a.correct}/{a.total} · {a.percent}%
                   </span>
                 )}
-                {a.scaled != null && <span className="attempt-meta">≈ {a.scaled}/30</span>}
+                {a.scaled != null && <span className="attempt-meta">Band {a.scaled}/6</span>}
                 <button
                   className="btn btn-outline"
                   style={{ padding: '4px 10px', fontSize: '0.85rem' }}

@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from 'react'
-import { scoreChoiceSet, estimateScaledScore } from '../utils/scoring.js'
+import { scoreChoiceSet, estimateBand } from '../utils/scoring.js'
 import { useCountdown, formatTime } from '../hooks/useCountdown.js'
 
 // Reusable multiple-choice section component.
@@ -73,7 +73,7 @@ export default function ChoiceQuiz({
     const scored = scoreChoiceSet(allQuestions, answers)
     return {
       ...scored,
-      scaled: estimateScaledScore(scored.percent, sectionKey),
+      scaled: estimateBand(scored.percent),
       sectionKey,
     }
   }, [finished, answers, allQuestions, sectionKey])
@@ -95,8 +95,8 @@ export default function ChoiceQuiz({
         <h2>Section Complete</h2>
         <div className="result-score">{result.percent}%</div>
         <p>
-          Correct: {result.correct} / {result.total} &nbsp;•&nbsp; Estimated scaled: {result.scaled}
-          /30
+          Correct: {result.correct} / {result.total} &nbsp;•&nbsp; Estimated band: {result.scaled}
+          /6
         </p>
         {continueTo && (
           <button className="btn btn-primary" onClick={continueTo}>
@@ -156,93 +156,124 @@ export default function ChoiceQuiz({
   const set = sets[currentSetIndex]
   const question = allQuestions[current]
 
+  const answeredCount = allQuestions.filter((q) => isAnswered(q)).length
+  const hasPassage = Boolean(set?.passage || set?.script)
+
   return (
     <div className="container">
-      <div className="navbar-spacer" />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <div>
-          <h2 style={{ margin: 0 }}>
-            {set?.title} <span style={{ color: 'var(--text-dim)', fontWeight: 400 }}>• {set?.topic}</span>
-          </h2>
+      {/* Sticky exam toolbar */}
+      <div className="test-toolbar">
+        <div className="tb-info">
+          {set?.title} <span style={{ color: 'var(--text-dim)', fontWeight: 500 }}>• {set?.topic}</span>
         </div>
-        {timed && (
-          <div className={'timer' + (remaining <= 60 ? ' danger' : remaining <= 180 ? ' warning' : '')}>
-            ⏱ {formatTime(remaining)}
-          </div>
-        )}
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          {timed && (
+            <div className={'timer' + (remaining <= 60 ? ' danger' : remaining <= 180 ? ' warning' : '')}>
+              ⏱ {formatTime(remaining)}
+            </div>
+          )}
+          <button className="btn btn-outline" onClick={() => setTimedOff(true)} style={{ padding: '7px 12px' }}>
+            {timedOff ? 'Paused' : 'Pause'}
+          </button>
+        </div>
       </div>
 
       {timed && !timedOff && (
-        <>
-          <div className="timebar">
-            <div style={{ width: `${(remaining / totalSeconds) * 100}%` }} />
-          </div>
-          <div style={{ marginBottom: 12 }}>
-            <button className="btn btn-outline" onClick={() => setTimedOff(true)}>
-              Pause timer
-            </button>
-          </div>
-        </>
+        <div className="timebar">
+          <div style={{ width: `${(remaining / totalSeconds) * 100}%` }} />
+        </div>
       )}
       {timedOff && (
-        <div style={{ marginBottom: 12 }} className="card card-flat">
-          Timer paused. Click to resume.
+        <div className="card" style={{ marginBottom: 16 }}>
+          Timer paused.
           <button className="btn btn-primary" style={{ marginLeft: 8 }} onClick={() => setTimedOff(false)}>
             Resume timer
           </button>
         </div>
       )}
 
-      {renderContent(set)}
-
-      <div className="q-block">
-        <div className="q-ask">
-          Question {current + 1} of {allQuestions.length}: {question.question}
-          {question.type === 'multi' && (
-            <span className="badge mid" style={{ marginLeft: 8 }}>
-              Select all that apply
-            </span>
-          )}
-        </div>
-        <div className="options">
-          {question.options.map((opt, i) => {
-            const selected =
-              question.type === 'multi'
-                ? answers[question.id]?.includes(i)
-                : answers[question.id] === i
-            return (
-              <div
-                className={'option' + (selected ? ' selected' : '')}
-                key={i}
-                onClick={() => selectOption(question, i)}
-              >
-                <span className="option-letter">{letters[i]}</span>
-                <span>{opt}</span>
+      {hasPassage ? (
+        <div className="split-pane">
+          <div className="pane pane-passage">
+            <div className="passage-title">{set.topic}</div>
+            {renderContent(set)}
+          </div>
+          <div className="pane">
+            <div className="q-block">
+              <div className="q-ask">
+                Question {current + 1} of {allQuestions.length}: {question.question}
+                {question.type === 'multi' && (
+                  <span className="badge mid" style={{ marginLeft: 8 }}>
+                    Select all that apply
+                  </span>
+                )}
               </div>
-            )
-          })}
-        </div>
-      </div>
+              <div className="options">
+                {question.options.map((opt, i) => {
+                  const selected =
+                    question.type === 'multi'
+                      ? answers[question.id]?.includes(i)
+                      : answers[question.id] === i
+                  return (
+                    <div
+                      className={'option' + (selected ? ' selected' : '')}
+                      key={i}
+                      onClick={() => selectOption(question, i)}
+                    >
+                      <span className="option-letter">{letters[i]}</span>
+                      <span>{opt}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
-        <button className="btn btn-outline" disabled={current === 0} onClick={() => setCurrent((c) => c - 1)}>
-          ← Previous
-        </button>
-        {current < allQuestions.length - 1 ? (
-          <button className="btn btn-primary" onClick={() => setCurrent((c) => c + 1)}>
-            Next →
-          </button>
-        ) : (
-          <button className="btn btn-primary" onClick={submit}>
-            Submit Section
-          </button>
-        )}
-      </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
+              <button className="btn btn-outline" disabled={current === 0} onClick={() => setCurrent((c) => c - 1)}>
+                ← Previous
+              </button>
+              {current < allQuestions.length - 1 ? (
+                <button className="btn btn-primary" onClick={() => setCurrent((c) => c + 1)}>
+                  Next →
+                </button>
+              ) : (
+                <button className="btn btn-primary" onClick={submit}>
+                  Submit Section
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="pane">
+          {renderContent(set)}
+          <div className="q-block">
+            <div className="q-ask">
+              Question {current + 1} of {allQuestions.length}: {question.question}
+            </div>
+            <div className="options">
+              {question.options.map((opt, i) => {
+                const selected = answers[question.id] === i
+                return (
+                  <div
+                    className={'option' + (selected ? ' selected' : '')}
+                    key={i}
+                    onClick={() => selectOption(question, i)}
+                  >
+                    <span className="option-letter">{letters[i]}</span>
+                    <span>{opt}</span>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Question navigator */}
       <div style={{ marginTop: 20 }}>
         <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem', marginBottom: 8 }}>
-          Answered {allQuestions.filter((q) => isAnswered(q)).length} / {allQuestions.length}
+          Answered {answeredCount} / {allQuestions.length}
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {allQuestions.map((q, i) => (
@@ -251,12 +282,11 @@ export default function ChoiceQuiz({
               onClick={() => setCurrent(i)}
               className="btn btn-outline"
               style={{
-                padding: '6px 10px',
-                background: isAnswered(q)
-                  ? 'var(--primary)'
-                  : '',
-                color: isAnswered(q) ? '#062a26' : undefined,
-                borderColor: current === i ? 'var(--accent)' : undefined,
+                padding: '7px 12px',
+                background: isAnswered(q) ? 'var(--primary)' : 'var(--card)',
+                color: isAnswered(q) ? '#fff' : undefined,
+                borderColor: current === i ? 'var(--primary-strong)' : undefined,
+                fontWeight: 700,
               }}
             >
               {i + 1}
@@ -265,7 +295,11 @@ export default function ChoiceQuiz({
         </div>
       </div>
 
-      <button className="btn btn-danger btn-block" style={{ marginTop: 20 }} onClick={submit}>
+      <button
+        className="btn btn-danger btn-block"
+        style={{ marginTop: 20, background: '#fff', border: '1px solid var(--danger)', color: 'var(--danger)' }}
+        onClick={submit}
+      >
         Finish Early & See Score
       </button>
     </div>

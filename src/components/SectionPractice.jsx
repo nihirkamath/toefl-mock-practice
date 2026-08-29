@@ -76,14 +76,7 @@ export default function SectionPractice() {
       renderContent={
         sectionKey === 'listening'
           ? (set) => <ListeningBody set={set} />
-          : (set) => (
-              <div className="passage">
-                <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem', marginBottom: 6 }}>
-                  {set.topic}
-                </div>
-                <div style={{ whiteSpace: 'pre-line' }}>{set.passage}</div>
-              </div>
-            )
+          : (set) => <div className="passage">{set.passage}</div>
       }
     />
   )

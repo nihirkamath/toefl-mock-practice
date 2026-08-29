@@ -34,7 +34,7 @@ export default function WritingPractice({ onComplete, mode }) {
           percent: 100,
           total: writingTasks.length,
           correct: writingTasks.length,
-          scaled: 30,
+          scaled: 6,
         })
       }
     }

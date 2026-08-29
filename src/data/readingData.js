@@ -191,6 +191,61 @@ Urban planners have begun to treat green spaces not as an afterthought but as cr
       },
     ],
   },
+  {
+    id: 'reading-4',
+    title: 'Passage 4 · Daily Life',
+    topic: 'Campus Email: Library Hours Update',
+    passage: `Dear Students,
+
+We are writing to let you know about a change to the library's opening hours during the final examination period, which runs from May 1 to May 15.
+
+Starting Monday, May 1, the main library will remain open until 2:00 AM on weekdays, and until midnight on weekends. The 24-hour study lounge on the ground floor will be open around the clock throughout this period, and extra study desks will be added in reading rooms A and B.
+
+Please note that the printers and scanning stations will be taken offline for maintenance between 11:00 PM and 12:30 AM nightly. We recommend that you save your work to the cloud before printing if you plan to visit late in the evening.
+
+The library will return to its regular hours on May 16. If you have questions or need assistance, please stop by the information desk or email us at library@example.edu.
+
+Best regards,
+The University Library Team`,
+    questions: [
+      {
+        id: 'r4q1',
+        type: 'single',
+        question: 'According to the email, how late will the library stay open on weekdays during finals?',
+        options: ['Until midnight', 'Until 2:00 AM', 'Until 1:00 AM', 'Until the 24-hour lounge closes'],
+        correct: [1],
+        explanation: 'The email says the main library will remain open until 2:00 AM on weekdays.',
+      },
+      {
+        id: 'r4q2',
+        type: 'single',
+        question: 'What is one reason a late-night visitor should save work to the cloud before printing?',
+        options: [
+          'Print stations close permanently on May 1.',
+          'Printers are offline for maintenance between 11:00 PM and 12:30 AM.',
+          'The library charges more to print after midnight.',
+          'The 24-hour lounge has no printers at all.',
+        ],
+        correct: [1],
+        explanation:
+          'The email warns that printers are taken offline for maintenance between 11:00 PM and 12:30 AM nightly.',
+      },
+      {
+        id: 'r4q3',
+        type: 'single',
+        question: 'Which of the following is true about the 24-hour study lounge?',
+        options: [
+          'It closes at 2:00 AM like the main library.',
+          'It will be open around the clock during finals.',
+          'It is only available to graduate students.',
+          'It will close entirely during the exam period.',
+        ],
+        correct: [1],
+        explanation:
+          'The email states the 24-hour study lounge will be open around the clock throughout the exam period.',
+      },
+    ],
+  },
 ]
 
 export const readingInstructions = `This section measures your ability to understand academic passages. Each passage is followed by a set of questions. Read the passage and answer the questions based on what is stated or implied. You can move between questions within a passage before submitting.`

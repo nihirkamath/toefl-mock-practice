@@ -15,16 +15,14 @@ export function scoreChoiceSet(questions, answers) {
   return { correct, total, percent }
 }
 
-// Compute an estimated scaled TOEFL-like score for a section.
-// Reading and Listening each use a raw-to-scaled style conversion.
-// This is an approximation for practice purposes only.
-export function estimateScaledScore(percent, category) {
-  // Rough mapping mimicking TOEFL section ranges:
-  // Reading 0-30, Listening 0-30, Speaking 0-30, Writing 0-30
-  const rounded = Math.max(0, Math.min(100, Math.round(percent)))
-  if (category === 'reading' || category === 'listening') {
-    // turn percent into a 0-30 band
-    return Math.round((rounded / 100) * 30)
-  }
-  return Math.round((rounded / 100) * 30)
+// Map an accuracy percentage to an estimated 1-6 band, aligned to the 2026
+// TOEFL iBT CEFR-based scale. This is an approximation for practice only.
+export function estimateBand(percent) {
+  const p = Math.max(0, Math.min(100, Math.round(percent || 0)))
+  if (p >= 90) return 6 // C2
+  if (p >= 78) return 5 // C1
+  if (p >= 60) return 4 // B2
+  if (p >= 45) return 3 // B1
+  if (p >= 30) return 2 // A2
+  return 1 // A1
 }

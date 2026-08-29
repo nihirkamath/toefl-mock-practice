@@ -88,7 +88,7 @@ export default function SpeakingPractice({ onComplete, mode }) {
           sectionName: 'Speaking',
           type: mode === 'full' ? 'timed section' : 'practice',
           tasksDone: speakingTasks.length,
-          scaled: 30, // placeholder; real speaking needs scoring
+          scaled: 6,
           percent: 100,
           total: speakingTasks.length,
           correct: speakingTasks.length,

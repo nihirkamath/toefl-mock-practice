@@ -11,29 +11,24 @@ import { writingTasks } from '../data/writingData.js'
 import { useProgress } from '../context/ProgressContext.jsx'
 
 const outlines = [
-  { key: 'reading', name: '1. Reading', desc: '3 passages · timed · auto-scored' },
+  { key: 'reading', name: '1. Reading', desc: '4 passages · timed · auto-scored' },
   { key: 'listening', name: '2. Listening', desc: '3 lectures/conversations · timed · auto-scored' },
-  { key: 'speaking', name: '3. Speaking', desc: `${speakingTasks.length} prompts · timed · self-rated` },
-  { key: 'writing', name: '4. Writing', desc: `${writingTasks.length} tasks · timed · self-reviewed` },
+  { key: 'writing', name: '3. Writing', desc: `${writingTasks.length} tasks · timed · self-reviewed` },
+  { key: 'speaking', name: '4. Speaking', desc: `${speakingTasks.length} prompts · timed · self-rated` },
 ]
 
-const readingContent = (set) => (
-  <div className="passage">
-    <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem', marginBottom: 6 }}>{set.topic}</div>
-    <div style={{ whiteSpace: 'pre-line' }}>{set.passage}</div>
-  </div>
-)
+const readingContent = (set) => <div className="passage">{set.passage}</div>
 
 export default function MockTest() {
   const { addAttempt } = useProgress()
-  const [stage, setStage] = useState('intro') // intro | reading | listening | speaking | writing | done
+  const [stage, setStage] = useState('intro') // intro | reading | listening | writing | speaking | done
   const [skipTimers, setSkipTimers] = useState(false)
 
   const goNext = () => {
     if (stage === 'reading') setStage('listening')
-    else if (stage === 'listening') setStage('speaking')
-    else if (stage === 'speaking') setStage('writing')
-    else if (stage === 'writing') setStage('done')
+    else if (stage === 'listening') setStage('writing')
+    else if (stage === 'writing') setStage('speaking')
+    else if (stage === 'speaking') setStage('done')
   }
 
   const handleChoiceComplete = (result, sectionKey, sectionName) => {
@@ -123,20 +118,9 @@ export default function MockTest() {
         minutes={8}
         timed={!skipTimers}
         continueTo={goNext}
-        continueLabel="Continue to Speaking"
+        continueLabel="Continue to Writing"
         onComplete={(r) => handleChoiceComplete(r, 'listening', 'Listening')}
         renderContent={(set) => <ListeningBody set={set} />}
-      />
-    )
-  }
-
-  if (stage === 'speaking') {
-    return (
-      <SpeakingPractice
-        onComplete={(r) => {
-          handleSubjectiveComplete(r)
-          goNext()
-        }}
       />
     )
   }
@@ -159,9 +143,9 @@ export default function MockTest() {
         <h2>Mock Test Complete 🎉</h2>
         <div className="result-score">Done!</div>
         <p>
-          Your full mock test has been recorded. In the real TOEFL the four sections total a maximum
-          of 120 points. Reading and Listening are scored automatically; Speaking and Writing are
-          rated by humans, so use the self-evaluation criteria to judge them.
+          Your full mock test has been recorded. In the 2026 TOEFL iBT, each section is reported on
+          a 1–6 band aligned to the CEFR. Reading and Listening are scored automatically; Writing
+          and Speaking are rated by humans, so use the self-evaluation criteria to judge them.
         </p>
         <p style={{ color: 'var(--text-dim)' }}>
           Check the Progress page for per-section accuracy, then redo your weakest sections.
