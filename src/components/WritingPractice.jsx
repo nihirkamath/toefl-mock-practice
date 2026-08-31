@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { writingTasks } from '../data/writingData.js'
 import { useCountdown, formatTime } from '../hooks/useCountdown.js'
+import WordShuffle from './WordShuffle.jsx'
 
 export default function WritingPractice({ onComplete, mode }) {
   const [taskIndex, setTaskIndex] = useState(0)
@@ -10,10 +11,18 @@ export default function WritingPractice({ onComplete, mode }) {
   const [finished, setFinished] = useState(false)
 
   const task = writingTasks[taskIndex]
-  const timed = phase === 'writing' && mode !== 'untimed'
+  const isBuild = task.type === 'build'
+  const timed = (phase === 'writing' || (isBuild && phase === 'start')) && mode !== 'untimed'
   const remaining = useCountdown(task.time * 60, timed, () => setPhase('done'))
 
   const wordCount = (drafts[task.id] || '').trim().split(/\s+/).filter(Boolean).length
+
+  // Build-a-Sentence tasks start immediately (no separate start screen).
+  useEffect(() => {
+    if (task.type === 'build') {
+      setPhase('writing')
+    }
+  }, [task.id, task.type])
 
   useEffect(() => {
     setDrafts((d) => ({ ...d, [task.id]: d[task.id] || '' }))
@@ -82,27 +91,27 @@ export default function WritingPractice({ onComplete, mode }) {
         >
           {task.prompt}
         </p>
-        {phase !== 'done' && (
+        {phase !== 'done' && !isBuild && (
           <p style={{ color: 'var(--text-dim)' }}>
             Target: ~{task.wordTarget} words • {task.minutes} minutes
           </p>
         )}
       </div>
 
-      {phase === 'start' && (
+      {phase === 'start' && !isBuild && (
         <div className="card">
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button className="btn btn-primary" onClick={() => setPhase('writing')}>
               Start writing ({task.minutes} min)
             </button>
-            <button className="btn btn-outline" onClick={() => setPhase('writing')} disabled>
+            <button className="btn btn-outline" disabled>
               {mode === 'full' ? 'Timed' : 'Untimed (no countdown in untimed mode)'}
             </button>
           </div>
         </div>
       )}
 
-      {phase === 'writing' && (
+      {(phase === 'writing' || (isBuild && phase === 'start')) && (
         <div className="card">
           {mode === 'full' && (
             <div className={'timer' + (remaining <= 120 ? ' danger' : remaining <= 300 ? ' warning' : '')} style={{ marginBottom: 12 }}>
@@ -114,39 +123,54 @@ export default function WritingPractice({ onComplete, mode }) {
               <div style={{ width: `${(remaining / (task.time * 60)) * 100}%` }} />
             </div>
           )}
-          <textarea
-            className="textarea"
-            value={drafts[task.id]}
-            onChange={(e) => setDrafts((d) => ({ ...d, [task.id]: e.target.value }))}
-            placeholder="Write your response here..."
-          />
-          <div className="word-count">
-            Words: {wordCount} / ~{task.wordTarget}
-          </div>
-          <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
-            <button className="btn btn-primary" onClick={() => setPhase('done')}>
-              I've finished writing
-            </button>
-          </div>
+          {isBuild ? (
+            <>
+              <WordShuffle task={task} />
+              <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
+                <button className="btn btn-primary" onClick={() => setPhase('done')}>
+                  Finish this task
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <textarea
+                className="textarea"
+                value={drafts[task.id]}
+                onChange={(e) => setDrafts((d) => ({ ...d, [task.id]: e.target.value }))}
+                placeholder="Write your response here..."
+              />
+              <div className="word-count">
+                Words: {wordCount} / ~{task.wordTarget}
+              </div>
+              <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
+                <button className="btn btn-primary" onClick={() => setPhase('done')}>
+                  I've finished writing
+                </button>
+              </div>
+            </>
+          )}
         </div>
       )}
 
       {phase === 'done' && (
         <div className="card">
-          <h3>Review Your Response</h3>
+          <h3>{isBuild ? 'Sentence Building Complete' : 'Review Your Response'}</h3>
           <div className="control-row" style={{ marginTop: 10 }}>
             <button className="btn btn-primary" onClick={nextTask}>
               {taskIndex < writingTasks.length - 1 ? 'Next Task →' : 'Finish Section'}
             </button>
             <button className="btn btn-outline" onClick={() => setPhase('writing')}>
-              Keep editing
+              {isBuild ? 'Try this sentence again' : 'Keep editing'}
             </button>
           </div>
-          <p style={{ color: 'var(--text-dim)', fontSize: '0.9rem' }}>
-            Check your word count ({wordCount}) against the target (~{task.wordTarget}). Make sure each
-            paragraph has a clear topic sentence and supporting details, and that your conclusion
-            reinforces your main idea.
-          </p>
+          {!isBuild && (
+            <p style={{ color: 'var(--text-dim)', fontSize: '0.9rem' }}>
+              Check your word count ({wordCount}) against the target (~{task.wordTarget}). Make sure each
+              paragraph has a clear topic sentence and supporting details, and that your conclusion
+              reinforces your main idea.
+            </p>
+          )}
         </div>
       )}
     </div>

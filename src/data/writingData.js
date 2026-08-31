@@ -1,12 +1,27 @@
 // Writing section question bank.
-// Two task types: independent (speculation/opinion essay) and integrated
-// (reading + lecture + summarization).
+// Task types:
+//   'build'      -> Build a Sentence (2026): rearrange shuffled words into a sentence
+//   'email'      -> Write an Email (2026): reply to a real-world message
+//   'independent'-> essay expressing and supporting an opinion
 
 export const writingTasks = [
   {
+    id: 'writing-0',
+    title: '2026 · Build a Sentence',
+    type: 'build',
+    time: 3,
+    minutes: 3,
+    prompt:
+      'Arrange the words below into a grammatically correct sentence. Click a word in the bank to add it to the answer, and click any word in the answer to remove it. Click "Check answer" when you are ready to see whether your word order is correct.',
+    wordGroups: ['the', 'library', 'will', 'stay', 'open', 'late', 'during', 'finals week'],
+    sentence: 'the library will stay open late during finals week',
+    explanation:
+      'The correct sentence: "The library will stay open late during finals week."',
+  },
+  {
     id: 'writing-1',
-    title: 'Integrated Writing Task',
-    type: 'integrated',
+    title: '2026 · Write an Email',
+    type: 'email',
     time: 20,
     minutes: 20,
     prompt:
@@ -25,4 +40,4 @@ export const writingTasks = [
   },
 ]
 
-export const writingInstructions = `This section measures your ability to write in English. The Write an Email task asks you to compose a short, natural reply to a real-world message (about 20 minutes). The Independent task asks you to write an essay expressing and supporting your opinion (about 30 minutes). Aim for a complete, well-organized reply of around 120 words on the email task and 300+ words on the essay.`
+export const writingInstructions = `This section measures your ability to write in English. The Build a Sentence task asks you to arrange shuffled words into a correct sentence. The Write an Email task asks you to compose a short, natural reply to a real-world message (about 20 minutes). The Independent task asks you to write an essay expressing and supporting your opinion (about 30 minutes).`

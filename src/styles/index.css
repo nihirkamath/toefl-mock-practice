@@ -586,6 +586,76 @@ p {
   opacity: 0.7;
 }
 
+/* Build-a-Sentence (word shuffle) UI */
+.word-bank {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  margin-bottom: 16px;
+  min-height: 64px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  background: #fff;
+  color: var(--primary-strong);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.05s, border-color 0.12s;
+  font-family: inherit;
+}
+
+.chip:hover {
+  background: var(--primary-soft);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip-bank {
+  background: var(--primary-soft);
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sentence-tray {
+  min-height: 70px;
+  padding: 16px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  background: var(--card-soft);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sentence-tray .chip {
+  border-color: var(--accent);
+  background: #fff;
+  color: var(--accent);
+}
+
+.feedback.card {
+  margin-bottom: 12px;
+  box-shadow: none;
+}
+
 /* Progress */
 .stat-grid {
   display: grid;
