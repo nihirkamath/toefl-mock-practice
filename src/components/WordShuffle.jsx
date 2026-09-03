@@ -10,12 +10,12 @@ export default function WordShuffle({ task, onSolved }) {
   const [checkCount, setCheckCount] = useState(0)
 
   const shuffled = useCallback(() => {
-    const words = [...task.wordGroups]
-    for (let i = words.length - 1; i > 0; i--) {
+    const indices = task.wordGroups.map((_, i) => i)
+    for (let i = indices.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1))
-      ;[words[i], words[j]] = [words[j], words[i]]
+      ;[indices[i], indices[j]] = [indices[j], indices[i]]
     }
-    return words
+    return indices
   }, [task.wordGroups])
 
   useEffect(() => {
