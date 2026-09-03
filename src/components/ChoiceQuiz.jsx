@@ -87,6 +87,14 @@ export default function ChoiceQuiz({
 
   const renderQuestionAnswer = (q) => {
     if (q.type === 'fill') {
+      // If the blank is rendered inline in the passage, show a hint instead.
+      if (set && set.passage && set.passage.includes('⟦')) {
+        return (
+          <div className="card-soft" style={{ padding: 12, borderRadius: 10, color: 'var(--text-dim)' }}>
+            Type the missing letters directly into the highlighted blank in the passage on the left.
+          </div>
+        )
+      }
       return (
         <input
           type="text"
@@ -116,6 +124,54 @@ export default function ChoiceQuiz({
             </div>
           )
         })}
+      </div>
+    )
+  }
+
+  const questionById = (id) => allQuestions.find((q) => q.id === id)
+
+  const parseInlineBlanks = (text) => {
+    const parts = []
+    const re = /⟦([^⟧]+)⟧/g
+    let last = 0
+    let m
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parts.push({ type: 'text', value: text.slice(last, m.index) })
+      parts.push({ type: 'blank', id: m[1] })
+      last = m.index + m[0].length
+    }
+    if (last < text.length) parts.push({ type: 'text', value: text.slice(last) })
+    return parts
+  }
+
+  // Render a passage; if it contains inline blank markers (⟦id⟧), render them
+  // as editable inputs inline inside the text.
+  const renderPassage = (set) => {
+    if (!set.passage || !set.passage.includes('⟦')) {
+      return renderContent(set)
+    }
+    const parts = parseInlineBlanks(set.passage)
+    return (
+      <div className="passage">
+        {parts.map((p, i) =>
+          p.type === 'text' ? (
+            <span key={i}>{p.value}</span>
+          ) : (
+            <input
+              key={i}
+              className="inline-blank"
+              value={answers[p.id] || ''}
+              onChange={(e) => setTextAnswer({ id: p.id }, e.target.value)}
+              placeholder="…"
+              size={Math.max(6, Math.min(12, (questionById(p.id)?.correct[0] || '').length))}
+              maxLength={20}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck="false"
+              aria-label={`Fill in the blank for ${p.id}`}
+            />
+          )
+        )}
       </div>
     )
   }
@@ -161,7 +217,7 @@ export default function ChoiceQuiz({
         {sets.map((set) => (
           <div className="card" key={set.id}>
             <h3>{set.title} — {set.topic}</h3>
-            {renderContent(set)}
+            {renderPassage(set)}
             {set.questions.map((q) => (
               <div className="q-block" key={q.id}>
                 <div className="q-ask">{q.question}</div>
@@ -268,7 +324,7 @@ export default function ChoiceQuiz({
         <div className="split-pane">
           <div className="pane pane-passage">
             <div className="passage-title">{set.topic}</div>
-            {renderContent(set)}
+            {renderPassage(set)}
           </div>
           <div className="pane">
             <div className="q-block">

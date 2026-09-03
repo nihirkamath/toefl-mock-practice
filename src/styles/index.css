@@ -586,6 +586,36 @@ p {
   opacity: 0.7;
 }
 
+/* Inline blanks embedded inside the passage */
+.inline-blank {
+  display: inline-block;
+  min-width: 80px;
+  max-width: 140px;
+  padding: 3px 8px;
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.12s, background 0.12s;
+  text-align: center;
+  border-radius: 4px 4px 0 0;
+}
+
+.inline-blank:focus {
+  border-bottom-color: var(--accent);
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.inline-blank::placeholder {
+  color: var(--text-dim);
+  font-weight: 400;
+  opacity: 0.5;
+}
+
 /* Build-a-Sentence (word shuffle) UI */
 .word-bank {
   display: flex;

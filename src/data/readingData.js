@@ -252,9 +252,9 @@ The University Library Team`,
     topic: 'Library Notice',
     passage: `Dear Students,
 
-The library will be closed for its annual ___ ______ __ on the first Monday of next month so that staff can update the catalog and perform routine repairs. During this time, online access to journals and databases will not be affected, so you can continue to research from home.
+The library will be closed for its annual ⟦r5q1⟧ on the first Monday of next month so that staff can update the catalog and perform routine repairs. During this time, online access to journals and databases will not be affected, so you can continue to research from home.
 
-Please note that all items due on that day will have their due dates e___ended by two weeks, and no fines will be applied. If you have any questions about this change, please contact the front desk. We apo____ze for any inconvenience this may cause and thank you for your understanding.
+Please note that all items due on that day will have their due dates ⟦r5q2⟧ by two weeks, and no fines will be applied. If you have any questions about this change, please contact the front desk. We apo⟦r5q3⟧ze for any inconvenience this may cause and thank you for your understanding.
 
 The University Library`,
     questions: [
@@ -262,23 +262,23 @@ The University Library`,
         id: 'r5q1',
         type: 'fill',
         question:
-          'Complete the word with the missing letters: "annual ___ ______ __" (a period when the library closes for maintenance). The full word list starts with "mainte".',
-        correct: ['maintenance day', 'maintenance'],
-        explanation: 'The blank "___ ______ __" forms the phrase "maintenance day".',
+          'Type the missing letters to complete the word in the passage: "The library will be closed for its annual [?]"',
+        correct: ['maintenance'],
+        explanation: 'The blank forms the word "maintenance".',
       },
       {
         id: 'r5q2',
         type: 'fill',
         question:
-          'Complete the word with the missing letters: "due dates e___ended by two weeks". The word starts with "ext".',
+          'Type the missing letters to complete the word in the passage: "their due dates [?] by two weeks"',
         correct: ['extended'],
-        explanation: 'The missing letters form "extended".',
+        explanation: 'The blank forms the word "extended".',
       },
       {
         id: 'r5q3',
         type: 'fill',
         question:
-          'Complete the word with the missing letters: "We apo____ze for any inconvenience". The word starts with "apolog".',
+          'Type the missing letters to complete the word in the passage: "We apo[?]ze for any inconvenience"',
         correct: ['apologize', 'apologise'],
         explanation: 'Both "apologize" and "apologise" are correct spellings.',
       },
