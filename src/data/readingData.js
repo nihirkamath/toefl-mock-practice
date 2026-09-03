@@ -244,6 +244,29 @@ The University Library Team`,
         explanation:
           'The email states the 24-hour study lounge will be open around the clock throughout the exam period.',
       },
+      {
+        id: 'r4q4',
+        type: 'single',
+        question: 'According to the email, what will be added in reading rooms A and B during finals?',
+        options: [
+          'New printers and scanners',
+          'Extra study desks',
+          'Snack vending machines',
+          'Additional staff offices',
+        ],
+        correct: [1],
+        explanation:
+          'The email says extra study desks will be added in reading rooms A and B during the exam period.',
+      },
+      {
+        id: 'r4q5',
+        type: 'single',
+        question: 'When will the library return to its regular hours?',
+        options: ['May 2', 'May 15', 'May 16', 'June 1'],
+        correct: [2],
+        explanation:
+          'The email states the library will return to its regular hours on May 16.',
+      },
     ],
   },
   {
@@ -255,6 +278,8 @@ The University Library Team`,
 The library will be closed for its annual ⟦r5q1|mainten|⟧ on the first Monday of next month so that staff can update the catalog and perform routine repairs. During this time, online access to journals and databases will not be affected, so you can continue to research from home.
 
 Please note that all items due on that day will have their due dates ⟦r5q2||ended⟧ by two weeks, and no fines will be applied. If you have any questions about this change, please contact the front desk. We ⟦r5q3|apo|ze⟧ for any inconvenience this may cause and thank you for your understanding.
+
+Those who have reserved study rooms or booked ⟦r5q4|eq|ment⟧ for the day will receive a ⟦r5q5|conf|tion⟧ by email, and their bookings will be moved to the following week automatically. If you need to borrow books, we ⟦r5q6|enc|ge⟧ you to do so before the closing date, since returns will not be expected until the library reopens.
 
 The University Library`,
     questions: [
@@ -281,6 +306,107 @@ The University Library`,
           'Type the missing letters to complete the word in the passage: "We apo[?]ze for any inconvenience"',
         correct: ['apologize', 'apologise'],
         explanation: 'Both "apologize" and "apologise" are correct spellings.',
+      },
+      {
+        id: 'r5q4',
+        type: 'fill',
+        question:
+          'Type the missing letters to complete the word in the passage: "booked eq[?]ment for the day"',
+        correct: ['equipment'],
+        explanation: 'The blank forms the word "equipment".',
+      },
+      {
+        id: 'r5q5',
+        type: 'fill',
+        question:
+          'Type the missing letters to complete the word in the passage: "receive a conf[?]tion by email"',
+        correct: ['confirmation'],
+        explanation: 'The blank forms the word "confirmation".',
+      },
+      {
+        id: 'r5q6',
+        type: 'fill',
+        question:
+          'Type the missing letters to complete the word in the passage: "we enc[?]ge you to do so"',
+        correct: ['encourage'],
+        explanation: 'The blank forms the word "encourage".',
+      },
+    ],
+  },
+  {
+    id: 'reading-6',
+    title: 'Passage 4',
+    topic: 'The Physics of Rainbows',
+    passage: `A rainbow appears when sunlight is refracted and reflected by raindrops suspended in the air. When a ray of white light enters a raindrop, it slows down and bends, a process called refraction. Because different colors of light travel at slightly different speeds, they are bent by different amounts, and the light becomes separated into its component colors. The separated light then reflects off the inside surface of the drop before leaving it, again bending as it exits.
+
+The position of a rainbow in the sky is not random. It is always centered on the point directly opposite the sun from the observer — in other words, if the sun is behind you, the center of the bow will be in front of you. The primary bow forms an arc about 42 degrees above the point opposite the sun, while a fainter secondary bow, in which the colors appear reversed, sits about 51 degrees away.
+
+A common misconception is that a rainbow is a flat or two-dimensional object. In reality, each observer sees a slightly different rainbow because the raindrops that create the effect are different for each person. For this reason, no two people ever see exactly the same rainbow, and the arc we observe is really only part of a full circle whose lower half is blocked by the ground.`,
+    questions: [
+      {
+        id: 'r6q1',
+        type: 'single',
+        question: 'According to paragraph 1, why do the colors of light become separated inside a raindrop?',
+        options: [
+          'Because different colors are reflected at different angles by the drop\'s surface.',
+          'Because different colors travel at slightly different speeds and bend by different amounts.',
+          'Because raindrops absorb certain colors of the spectrum.',
+          'Because the raindrop acts as a mirror that reverses all the colors.',
+        ],
+        correct: [1],
+        explanation:
+          'The passage states colors are bent by different amounts because they travel at slightly different speeds, separating white light into its components.',
+      },
+      {
+        id: 'r6q2',
+        type: 'single',
+        question: 'What is the process called when light slows down and bends as it enters a raindrop?',
+        options: ['Reflection', 'Refraction', 'Dispersion', 'Absorption'],
+        correct: [1],
+        explanation:
+          'The passage describes the slowing and bending of light entering the drop as refraction.',
+      },
+      {
+        id: 'r6q3',
+        type: 'single',
+        question: 'According to paragraph 2, where is the center of a rainbow located?',
+        options: [
+          'Directly above the observer\'s head',
+          'At the point directly opposite the sun from the observer',
+          'Directly between the observer and the sun',
+          'At the horizon in front of the clouds',
+        ],
+        correct: [1],
+        explanation:
+          'The passage states the rainbow is centered on the point directly opposite the sun from the observer.',
+      },
+      {
+        id: 'r6q4',
+        type: 'single',
+        question: 'Why does the author say no two people ever see exactly the same rainbow?',
+        options: [
+          'Because the colors of the secondary bow are always reversed.',
+          'Because each observer sees the effect created by different raindrops.',
+          'Because rainbows only appear for a fraction of a second.',
+          'Because people\'s eyes perceive colors differently.',
+        ],
+        correct: [1],
+        explanation:
+          'Since different raindrops create the effect for each observer, no two people see exactly the same rainbow.',
+      },
+      {
+        id: 'r6q5',
+        type: 'single',
+        question: 'Which statement best describes the secondary rainbow according to paragraph 2?',
+        options: [
+          'It is brighter and larger than the primary bow.',
+          'It appears about 51 degrees away from the point opposite the sun and has reversed colors.',
+          'It is exactly the same as the primary bow in every way.',
+          'It appears only at night when the moon is full.',
+        ],
+        correct: [1],
+        explanation:
+          'The passage notes the secondary bow is fainter, about 51 degrees away, with the colors reversed.',
       },
     ],
   },

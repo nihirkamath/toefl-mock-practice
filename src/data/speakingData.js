@@ -57,6 +57,42 @@ export const speakingTasks = [
     prompt:
       'Listen & Repeat: "The results of the experiment were more complicated than the researchers originally expected." Repeat the sentence aloud as clearly as you can within the time allowed, matching the natural rhythm and pronunciation.',
   },
+  {
+    id: 'speaking-7',
+    title: 'Independent Task 5',
+    type: 'independent',
+    prepTime: 15,
+    speakTime: 45,
+    prompt:
+      'Some people prefer to celebrate large festivals and holidays in a public group setting. Others prefer to spend such occasions quietly with family or by themselves. Which approach do you prefer and why? Use reasons and examples to support your opinion.',
+  },
+  {
+    id: 'speaking-8',
+    title: 'Integrated Task 6',
+    type: 'integrated',
+    prepTime: 30,
+    speakTime: 60,
+    prompt:
+      'Listen to a short biology lecture: the professor explains that many birds migrate long distances each year to find food and suitable conditions for breeding. As days grow shorter in autumn, changing light levels trigger hormones that make birds restless — called migratory restlessness — and they begin to store fat to fuel the journey. Summarize the professor\'s explanation of why birds migrate and how they prepare for the journey.',
+  },
+  {
+    id: 'speaking-9',
+    title: '2026 · Listen & Repeat 2',
+    type: 'listen-repeat',
+    prepTime: 0,
+    speakTime: 12,
+    prompt:
+      'Listen & Repeat: "The professor asked the entire class to submit their drafts before the weekend." Repeat the sentence aloud as clearly as you can within the time allowed, matching the natural rhythm and pronunciation.',
+  },
+  {
+    id: 'speaking-10',
+    title: '2026 · Take an Interview 2',
+    type: 'interview',
+    prepTime: 0,
+    speakTime: 45,
+    prompt:
+      'Interview question: "Describe a skill or activity that you worked hard to improve over time. What steps did you take, and what did you learn from the experience?" Respond naturally, as if speaking to an interviewer. The 2026 Speaking section has no preparation time — just listen and respond.',
+  },
 ]
 
 export const selfEvalCriteria = [

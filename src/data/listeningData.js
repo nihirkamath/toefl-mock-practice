@@ -71,6 +71,20 @@ export const listeningSets = [
         explanation:
           'The professor states that experienced foragers are accurate and seem able to correct for distortion.',
       },
+      {
+        id: 'l1q5',
+        type: 'single',
+        question: 'According to the professor, what does the duration of the dance indicate?',
+        options: [
+          'The type of flower the food came from',
+          'The number of bees in the hive',
+          'The distance to the food source',
+          'The temperature outside the hive',
+        ],
+        correct: [2],
+        explanation:
+          'The professor says the duration of the dance indicates the distance — the longer the dance, the farther away the food is.',
+      },
     ],
   },
   {
@@ -133,6 +147,20 @@ export const listeningSets = [
         correct: [1],
         explanation:
           'The speaker states the routes declined when maritime trade became cheaper and more efficient.',
+      },
+      {
+        id: 'l2q5',
+        type: 'single',
+        question: 'Which of the following traveled along the routes as an example of the exchange of ideas?',
+        options: [
+          'The printing press',
+          'Buddhism and paper-making technology',
+          'The Latin language',
+          'Maritime navigation charts',
+        ],
+        correct: [1],
+        explanation:
+          'The speaker mentions Buddhism traveling from India to China and paper-making technology reaching the West along the routes.',
       },
     ],
   },
@@ -206,6 +234,88 @@ export const listeningSets = [
         correct: [1],
         explanation:
           'The librarian recommends spending the first week gathering and skimming sources.',
+      },
+      {
+        id: 'l3q5',
+        type: 'single',
+        question: 'What does the librarian offer to help the student with before closing?',
+        options: [
+          'Choosing a new research topic',
+          'Refining her search terms',
+          'Writing the conclusion for her',
+          'Ordering a printed copy of the paper',
+        ],
+        correct: [1],
+        explanation:
+          'The librarian says she would be happy to help the student refine her search terms anytime before closing.',
+      },
+    ],
+  },
+  {
+    id: 'listening-4',
+    title: 'Lecture 3',
+    topic: 'Economics Lecture: Opportunity Cost',
+    script: `Professor: Today I'd like to introduce a concept central to economics: opportunity cost. Put simply, the opportunity cost of a choice is the value of the best alternative you gave up when you made that choice. Every time we decide to do one thing, we are quietly deciding not to do something else, and the value of that something else is the cost of our decision.
+
+    Let's use a familiar example. Imagine you have a free Saturday afternoon and exactly two appealing options: you can either go to a concert with friends, or you can study for an important exam. If you go to the concert, the opportunity cost is not the price of the ticket — it's the value of the studying you decided not to do, such as the higher grade you might have earned. Notice that opportunity cost is about the next best alternative, not about all the alternatives combined.
+
+    This way of thinking matters for real decisions. When a city decides to spend its budget on a new stadium, the opportunity cost is the other public services, like schools or hospitals, that the money could have funded instead. Economists stress that every choice, whether personal or public, carries an opportunity cost, so the real judgment in decision-making is comparing what you gain versus what you give up.`,
+    questions: [
+      {
+        id: 'l4q1',
+        type: 'single',
+        question: 'What is the main topic of the lecture?',
+        options: [
+          'How cities build new stadiums',
+          'The concept of opportunity cost in decision-making',
+          'How to budget for a concert',
+          'The difference between wants and needs',
+        ],
+        correct: [1],
+        explanation:
+          'The lecture defines opportunity cost and applies it to personal and public decisions.',
+      },
+      {
+        id: 'l4q2',
+        type: 'single',
+        question: 'According to the professor, what is the opportunity cost of going to the concert?',
+        options: [
+          'The price of the concert ticket',
+          'The value of the studying you gave up',
+          'The combined value of every other activity',
+          'The cost of the exam fee',
+        ],
+        correct: [1],
+        explanation:
+          'The professor says opportunity cost is the value of the best (next best) alternative given up — here, the studying — not the ticket price.',
+      },
+      {
+        id: 'l4q3',
+        type: 'single',
+        question: 'When a city spends its budget on a new stadium, what is an example of its opportunity cost?',
+        options: [
+          'The public services, such as schools, that the money could have funded',
+          'The number of seats in the stadium',
+          'The taxes paid by stadium staff',
+          'The maintenance of the existing stadium',
+        ],
+        correct: [0],
+        explanation:
+          'The professor uses schools and hospitals as public services the stadium money could have funded instead.',
+      },
+      {
+        id: 'l4q4',
+        type: 'single',
+        question: 'Which statement best reflects the professor\'s main point about decision-making?',
+        options: [
+          'Every decision carries an opportunity cost that involves comparing gains and what is given up.',
+          'Opportunity cost only applies to large organizational decisions.',
+          'The best decision is always the one with the lowest ticket price.',
+          'Opportunity cost is irrelevant when choices are inexpensive.',
+        ],
+        correct: [0],
+        explanation:
+          'The professor concludes that every choice carries an opportunity cost, so real judgment involves comparing what you gain against what you give up.',
       },
     ],
   },
