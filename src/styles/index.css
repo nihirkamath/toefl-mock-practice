@@ -587,11 +587,23 @@ p {
 }
 
 /* Inline blanks embedded inside the passage */
+.inline-blank-wrap {
+  display: inline;
+  white-space: nowrap;
+}
+
+.blank-context {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
 .inline-blank {
   display: inline-block;
-  min-width: 80px;
+  min-width: 34px;
   max-width: 140px;
-  padding: 3px 8px;
+  width: 6ch;
+  padding: 1px 6px;
+  margin: 0 1px;
   border: none;
   border-bottom: 2px solid var(--primary);
   background: var(--primary-soft);

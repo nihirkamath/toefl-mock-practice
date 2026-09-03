@@ -137,15 +137,16 @@ export default function ChoiceQuiz({
     let m
     while ((m = re.exec(text)) !== null) {
       if (m.index > last) parts.push({ type: 'text', value: text.slice(last, m.index) })
-      parts.push({ type: 'blank', id: m[1] })
+      const [id, before = '', after = ''] = m[1].split('|')
+      parts.push({ type: 'blank', id, before, after })
       last = m.index + m[0].length
     }
     if (last < text.length) parts.push({ type: 'text', value: text.slice(last) })
     return parts
   }
 
-  // Render a passage; if it contains inline blank markers (⟦id⟧), render them
-  // as editable inputs inline inside the text.
+  // Render a passage; if it contains inline blank markers (⟦id|before|after⟧),
+  // render them as editable inputs with the visible context letters around them.
   const renderPassage = (set) => {
     if (!set.passage || !set.passage.includes('⟦')) {
       return renderContent(set)
@@ -153,25 +154,29 @@ export default function ChoiceQuiz({
     const parts = parseInlineBlanks(set.passage)
     return (
       <div className="passage">
-        {parts.map((p, i) =>
-          p.type === 'text' ? (
-            <span key={i}>{p.value}</span>
-          ) : (
-            <input
-              key={i}
-              className="inline-blank"
-              value={answers[p.id] || ''}
-              onChange={(e) => setTextAnswer({ id: p.id }, e.target.value)}
-              placeholder="…"
-              size={Math.max(6, Math.min(12, (questionById(p.id)?.correct[0] || '').length))}
-              maxLength={20}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck="false"
-              aria-label={`Fill in the blank for ${p.id}`}
-            />
+        {parts.map((p, i) => {
+          if (p.type === 'text') return <span key={i}>{p.value}</span>
+          const full = (questionById(p.id)?.correct[0] || '').length
+          const missing = Math.max(2, full - p.before.length - p.after.length)
+          return (
+            <span key={i} className="inline-blank-wrap">
+              {p.before && <span className="blank-context">{p.before}</span>}
+              <input
+                className="inline-blank"
+                value={answers[p.id] || ''}
+                onChange={(e) => setTextAnswer({ id: p.id }, e.target.value)}
+                placeholder="…"
+                size={Math.max(3, Math.min(10, missing))}
+                maxLength={20}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck="false"
+                aria-label={`Fill in the blank for ${p.id}`}
+              />
+              {p.after && <span className="blank-context">{p.after}</span>}
+            </span>
           )
-        )}
+        })}
       </div>
     )
   }

@@ -252,9 +252,9 @@ The University Library Team`,
     topic: 'Library Notice',
     passage: `Dear Students,
 
-The library will be closed for its annual ⟦r5q1⟧ on the first Monday of next month so that staff can update the catalog and perform routine repairs. During this time, online access to journals and databases will not be affected, so you can continue to research from home.
+The library will be closed for its annual ⟦r5q1|mainten|⟧ on the first Monday of next month so that staff can update the catalog and perform routine repairs. During this time, online access to journals and databases will not be affected, so you can continue to research from home.
 
-Please note that all items due on that day will have their due dates ⟦r5q2⟧ by two weeks, and no fines will be applied. If you have any questions about this change, please contact the front desk. We apo⟦r5q3⟧ze for any inconvenience this may cause and thank you for your understanding.
+Please note that all items due on that day will have their due dates ⟦r5q2||ended⟧ by two weeks, and no fines will be applied. If you have any questions about this change, please contact the front desk. We ⟦r5q3|apo|ze⟧ for any inconvenience this may cause and thank you for your understanding.
 
 The University Library`,
     questions: [
