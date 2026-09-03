@@ -11,8 +11,8 @@ import { writingTasks } from '../data/writingData.js'
 import { useProgress } from '../context/ProgressContext.jsx'
 
 const outlines = [
-  { key: 'reading', name: '1. Reading', desc: '4 passages · timed · auto-scored' },
-  { key: 'listening', name: '2. Listening', desc: '3 lectures/conversations · timed · auto-scored' },
+  { key: 'reading', name: '1. Reading', desc: `${readingSets.length} passages · ${readingSets.reduce((n, s) => n + s.questions.length, 0)} questions · timed · auto-scored` },
+  { key: 'listening', name: '2. Listening', desc: `${listeningSets.length} lectures/conversations · ${listeningSets.reduce((n, s) => n + s.questions.length, 0)} questions · timed · auto-scored` },
   { key: 'writing', name: '3. Writing', desc: `${writingTasks.length} tasks · timed · self-reviewed` },
   { key: 'speaking', name: '4. Speaking', desc: `${speakingTasks.length} prompts · timed · self-rated` },
 ]
